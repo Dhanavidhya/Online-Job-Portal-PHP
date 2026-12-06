@@ -1,3 +1,4 @@
+<?php require __DIR__ . "/partials/auth.php"; ?>
 <?php include("partials/menu.php") ?>
     <div class="main-content">
        <div class="wrapper">
