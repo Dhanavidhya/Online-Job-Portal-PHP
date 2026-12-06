@@ -1,3 +1,4 @@
+<?php require __DIR__ . "/partials/auth.php"; ?>
 <?php 
 include("partials/menu.php") ;
 session_start();

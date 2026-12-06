@@ -1,4 +1,5 @@
 <?php
+session_start();
 
 if(isset($_POST['user']))
 {
@@ -15,13 +16,18 @@ if(isset($_POST['user']))
     $username = $_POST['user'];
     $password = md5($_POST['pass']);
       
-    $sql = "select * from admin where username = '$username' and password = '$password'";  
-    $result = mysqli_query($con, $sql);  
+    $stmt = mysqli_prepare($con, "select * from admin where username = ? and password = ?");
+    mysqli_stmt_bind_param($stmt, "ss", $username, $password);
+    mysqli_stmt_execute($stmt);
+    $result = mysqli_stmt_get_result($stmt);
     $row = mysqli_fetch_array($result, MYSQLI_ASSOC);  
     $count = mysqli_num_rows($result);  
           
     if($count == 1){   
-            header("Location: admin/manage-admin.php");            
+            session_regenerate_id(true);
+            $_SESSION['admin_user'] = $row['username'];
+            header("Location: ../admin/manage-admin.php");
+            exit;
     }  
     else{  
         echo "<h1> Login failed. Invalid username or password.</h1>";  

@@ -1,3 +1,4 @@
+<?php require __DIR__ . "/partials/auth.php"; ?>
 <link rel="stylesheet" href="../css/admin.css">
 
 <?php
